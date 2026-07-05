@@ -9,6 +9,9 @@ RUN mvn -DskipTests package
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
+ENV TZ=Asia/Ho_Chi_Minh
+ENV JAVA_TOOL_OPTIONS="-Duser.timezone=Asia/Ho_Chi_Minh"
+
 COPY --from=build /workspace/backend/target/*.jar /app/app.jar
 
 EXPOSE 8080
