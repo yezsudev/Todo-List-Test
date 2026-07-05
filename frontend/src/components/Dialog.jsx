@@ -34,13 +34,20 @@ function Dialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="presentation" onClick={onCancel}>
       <div
         aria-modal="true"
-        className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+        className="w-full max-w-md rounded-[28px] border border-white/70 bg-white/85 p-6 shadow-2xl backdrop-blur-2xl"
         role="dialog"
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 className="text-xl font-bold tracking-tight text-slate-900">{title}</h2>
-        <p className="mt-3 text-sm leading-6 text-slate-600">{description}</p>
+        <div className="flex items-start gap-3">
+          <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${danger ? 'bg-rose-100 text-rose-600' : 'bg-indigo-100 text-indigo-600'}`}>
+            <span className="material-symbols-outlined text-[22px]">{danger ? 'warning' : 'info'}</span>
+          </div>
+          <div className="flex-1">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900">{title}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+          </div>
+        </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <button
