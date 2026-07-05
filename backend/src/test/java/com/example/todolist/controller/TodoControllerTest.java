@@ -87,6 +87,48 @@ class TodoControllerTest {
     }
 
     @Test
+    void rejectsSpecialCharactersInTitle() throws Exception {
+        TodoRequest request = new TodoRequest("Fix @home!", "Invalid title");
+
+        mockMvc.perform(post("/api/todos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.message", containsString("title can only contain letters, numbers, spaces, and common punctuation")));
+    }
+
+        @Test
+        void allowsCommonPunctuationInTitle() throws Exception {
+        TodoRequest request = new TodoRequest("Plan v2.0 - Sprint #3", "Release prep");
+
+        when(todoService.createTodo(request)).thenReturn(new TodoResponse(
+            1L,
+            "Plan v2.0 - Sprint #3",
+            "Release prep",
+            false,
+            LocalDateTime.now(),
+            LocalDateTime.now()
+        ));
+
+        mockMvc.perform(post("/api/todos")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request)))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.title").value("Plan v2.0 - Sprint #3"));
+        }
+
+    @Test
+    void rejectsBlockedLanguageInDescription() throws Exception {
+        TodoRequest request = new TodoRequest("Write docs", "This is shit");
+
+        mockMvc.perform(post("/api/todos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString("description can only contain letters, numbers, spaces, and common punctuation")));
+    }
+
+    @Test
     void returnsNotFoundWhenTodoIsMissing() throws Exception {
         when(todoService.toggleTodo(10L)).thenThrow(new ResourceNotFoundException("Todo not found with id: 10"));
 

@@ -6,6 +6,22 @@ const emptyForm = {
   description: ''
 };
 
+const invalidTextPattern = /^[\p{L}\p{N}\s.,!?;:'"()\-_/&#+]+$/u;
+const bannedWords = ['fuck', 'shit', 'damn'];
+
+function isCleanText(value) {
+  if (!value.trim()) {
+    return true;
+  }
+
+  if (!invalidTextPattern.test(value.trim())) {
+    return false;
+  }
+
+  const normalized = value.toLowerCase();
+  return !bannedWords.some((word) => normalized.includes(word));
+}
+
 function TodoForm({ editingTodo, onCancel, onCancelRequest, onSave }) {
   const [form, setForm] = useState(emptyForm);
   const [validationError, setValidationError] = useState('');
@@ -32,6 +48,16 @@ function TodoForm({ editingTodo, onCancel, onCancelRequest, onSave }) {
 
     if (!form.title.trim()) {
       setValidationError('Title is required.');
+      return;
+    }
+
+    if (!isCleanText(form.title)) {
+      setValidationError('Title can only contain letters, numbers, spaces, and common punctuation, and cannot include blocked language.');
+      return;
+    }
+
+    if (form.description.trim() && !isCleanText(form.description)) {
+      setValidationError('Description can only contain letters, numbers, spaces, and common punctuation, and cannot include blocked language.');
       return;
     }
 
