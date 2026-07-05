@@ -57,7 +57,7 @@ Todo-List-Test/
 
 ## Run Locally
 
-### 1. Start Database And Backend
+### Option 1: With Docker
 
 Run Docker Compose from the project root:
 
@@ -74,7 +74,46 @@ API base URL:
 http://localhost:8080/api
 ```
 
-### 2. Start Frontend
+### Option 2: Without Docker
+
+Create a local MySQL database and user:
+
+```sql
+CREATE DATABASE todo_db;
+CREATE USER 'todo_user'@'%' IDENTIFIED BY 'todo_password';
+GRANT ALL PRIVILEGES ON todo_db.* TO 'todo_user'@'%';
+FLUSH PRIVILEGES;
+```
+
+The backend uses these values by default:
+
+```text
+Database: todo_db
+Username: todo_user
+Password: todo_password
+Port: 3306
+```
+
+Start the backend:
+
+```powershell
+cd backend
+mvn spring-boot:run
+```
+
+Backend runs at:
+
+```text
+http://localhost:8080
+```
+
+API base URL:
+
+```text
+http://localhost:8080/api
+```
+
+### Start Frontend
 
 Create `frontend/.env`:
 
