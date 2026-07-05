@@ -15,7 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 import static org.hamcrest.Matchers.containsString;
@@ -47,8 +47,8 @@ class TodoControllerTest {
                 "Write tests",
                 "Cover controller behavior",
                 false,
-                LocalDateTime.now(),
-                LocalDateTime.now()
+                OffsetDateTime.now(),
+                OffsetDateTime.now()
         );
 
             when(todoService.getTodos("test", false, 0, 5)).thenReturn(
@@ -106,8 +106,8 @@ class TodoControllerTest {
             "Plan v2.0 - Sprint #3",
             "Release prep",
             false,
-            LocalDateTime.now(),
-            LocalDateTime.now()
+            OffsetDateTime.now(),
+            OffsetDateTime.now()
         ));
 
         mockMvc.perform(post("/api/todos")

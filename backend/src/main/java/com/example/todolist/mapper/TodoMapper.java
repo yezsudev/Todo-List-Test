@@ -5,8 +5,14 @@ import com.example.todolist.dto.TodoResponse;
 import com.example.todolist.entity.Todo;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.OffsetDateTime;
+
 @Component
 public class TodoMapper {
+
+    private static final ZoneId APP_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
     public Todo toEntity(TodoRequest request) {
         Todo todo = new Todo();
@@ -25,9 +31,16 @@ public class TodoMapper {
                 todo.getTitle(),
                 todo.getDescription(),
                 todo.isCompleted(),
-                todo.getCreatedAt(),
-                todo.getUpdatedAt()
+                toOffsetDateTime(todo.getCreatedAt()),
+                toOffsetDateTime(todo.getUpdatedAt())
         );
+    }
+
+    private OffsetDateTime toOffsetDateTime(LocalDateTime dateTime) {
+        if (dateTime == null) {
+            return null;
+        }
+        return dateTime.atZone(APP_ZONE).toOffsetDateTime();
     }
 
     private String normalizeDescription(String description) {
