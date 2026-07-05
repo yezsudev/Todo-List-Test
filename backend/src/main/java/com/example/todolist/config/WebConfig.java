@@ -16,7 +16,8 @@ public class WebConfig {
                 registry.addMapping("/api/**")
                 .allowedOriginPatterns(
                     "http://localhost:*",
-                    "http://127.0.0.1:*"
+                    "http://127.0.0.1:*",
+                    "https://todo-list-test-beige.vercel.app"
                 )
                         .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
