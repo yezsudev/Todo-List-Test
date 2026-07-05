@@ -145,12 +145,12 @@ function App() {
   }
 
   return (
-    <main className="page">
-      <section className="todo-shell">
-        <header className="header">
-          <div>
-            <h1>Todo List</h1>
-            <p>Keep track of work, one clear task at a time.</p>
+    <main className="min-h-screen bg-slate-100 text-slate-900">
+      <section className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 sm:px-6 lg:px-8">
+        <header className="rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
+          <div className="space-y-1">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">Todo List</h1>
+            <p className="text-sm text-slate-600">Keep track of work, one clear task at a time.</p>
           </div>
         </header>
 

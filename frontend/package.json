@@ -11,9 +11,14 @@
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.3",
     "axios": "^1.7.7",
-    "vite": "^5.4.10",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.10"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
+    "autoprefixer": "^10.5.2",
+    "postcss": "^8.5.16",
+    "tailwindcss": "^4.3.2"
+  }
 }

@@ -89,11 +89,12 @@ function TodoForm({ editingTodo, onCancel, onCancelRequest, onSave }) {
   }
 
   return (
-    <form className="todo-form" onSubmit={handleSubmit}>
-      <div className="form-grid">
-        <label>
-          <span>Title</span>
+    <form className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={handleSubmit}>
+      <div className="grid gap-4 md:grid-cols-2">
+        <label className="flex flex-col gap-2">
+          <span className="text-sm font-semibold text-slate-700">Title</span>
           <input
+            className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
             maxLength="120"
             name="title"
             onChange={handleChange}
@@ -102,9 +103,10 @@ function TodoForm({ editingTodo, onCancel, onCancelRequest, onSave }) {
           />
         </label>
 
-        <label>
-          <span>Description</span>
+        <label className="flex flex-col gap-2">
+          <span className="text-sm font-semibold text-slate-700">Description</span>
           <input
+            className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
             maxLength="500"
             name="description"
             onChange={handleChange}
@@ -114,12 +116,25 @@ function TodoForm({ editingTodo, onCancel, onCancelRequest, onSave }) {
         </label>
       </div>
 
-      {validationError && <p className="field-error">{validationError}</p>}
+      {validationError && (
+        <p className="mt-3 rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          {validationError}
+        </p>
+      )}
 
-      <div className="form-actions">
-        <button type="submit">{editingTodo ? 'Save changes' : 'Add todo'}</button>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <button
+          className="inline-flex items-center justify-center rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-200"
+          type="submit"
+        >
+          {editingTodo ? 'Save changes' : 'Add todo'}
+        </button>
         {editingTodo && (
-          <button className="secondary" onClick={handleCancel} type="button">
+          <button
+            className="inline-flex items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 focus:outline-none focus:ring-4 focus:ring-slate-200"
+            onClick={handleCancel}
+            type="button"
+          >
             Cancel
           </button>
         )}

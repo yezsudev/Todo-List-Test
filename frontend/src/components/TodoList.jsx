@@ -3,15 +3,23 @@ import TodoItem from './TodoItem.jsx';
 
 function TodoList({ loading, todos, onDelete, onEdit, onToggle }) {
   if (loading) {
-    return <p className="empty-state">Loading todos...</p>;
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-slate-500 shadow-sm">
+        Loading todos...
+      </div>
+    );
   }
 
   if (todos.length === 0) {
-    return <p className="empty-state">No todos found.</p>;
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-slate-500 shadow-sm">
+        No todos found.
+      </div>
+    );
   }
 
   return (
-    <ul className="todo-list">
+    <ul className="space-y-3">
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}
