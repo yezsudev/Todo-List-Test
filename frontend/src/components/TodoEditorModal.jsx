@@ -106,15 +106,12 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
           <div className="relative p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-indigo-600">
+                <p className="text-xs font-semibold uppercase text-indigo-600">
                   {mode === 'edit' ? 'Chỉnh sửa công việc' : 'Thêm công việc'}
                 </p>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  {mode === 'edit' ? 'Cập nhật chi tiết tác vụ' : 'Tạo một tác vụ mới'}
+                  {mode === 'edit' ? 'Cập nhật chi tiết công việc' : 'Tạo một công việc mới'}
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Tập trung vào tiêu đề và mô tả ngắn gọn để giữ danh sách rõ ràng, dễ quét và đúng trọng tâm.
-                </p>
               </div>
 
               <button
