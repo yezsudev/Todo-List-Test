@@ -21,7 +21,7 @@ function TodoItem({ todo, onDelete, onEdit, onToggle }) {
         <button className="secondary" onClick={() => onEdit(todo)} type="button">
           Edit
         </button>
-        <button className="danger" onClick={() => onDelete(todo.id)} type="button">
+        <button className="danger" onClick={() => onDelete(todo)} type="button">
           Delete
         </button>
       </div>

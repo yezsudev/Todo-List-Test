@@ -6,7 +6,7 @@ const emptyForm = {
   description: ''
 };
 
-function TodoForm({ editingTodo, onCancel, onSave }) {
+function TodoForm({ editingTodo, onCancel, onCancelRequest, onSave }) {
   const [form, setForm] = useState(emptyForm);
   const [validationError, setValidationError] = useState('');
 
@@ -47,6 +47,16 @@ function TodoForm({ editingTodo, onCancel, onSave }) {
   }
 
   function handleCancel() {
+    const currentTitle = editingTodo?.title || '';
+    const currentDescription = editingTodo?.description || '';
+    const hasUnsavedChanges =
+      form.title !== currentTitle || form.description !== currentDescription;
+
+    if (hasUnsavedChanges) {
+      onCancelRequest();
+      return;
+    }
+
     setValidationError('');
     setForm(emptyForm);
     onCancel();
