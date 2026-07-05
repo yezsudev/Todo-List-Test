@@ -1,0 +1,154 @@
+import React from 'react';
+import { useEffect, useState } from 'react';
+import TodoFilters from './components/TodoFilters.jsx';
+import TodoForm from './components/TodoForm.jsx';
+import TodoPagination from './components/TodoPagination.jsx';
+import TodoList from './components/TodoList.jsx';
+import {
+  createTodo,
+  deleteTodo,
+  fetchTodos,
+  toggleTodo,
+  updateTodo
+} from './services/todoApi.js';
+
+const initialFilters = {
+  keyword: '',
+  status: 'all'
+};
+
+function App() {
+  const [todos, setTodos] = useState([]);
+  const [filters, setFilters] = useState(initialFilters);
+  const [editingTodo, setEditingTodo] = useState(null);
+  const [page, setPage] = useState(0);
+  const [pagination, setPagination] = useState({
+    page: 0,
+    size: 5,
+    totalPages: 0,
+    totalElements: 0,
+    hasNext: false,
+    hasPrevious: false
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    loadTodos(page);
+  }, [filters, page]);
+
+  async function loadTodos(currentPage = 0) {
+    setLoading(true);
+    setError('');
+
+    try {
+      const data = await fetchTodos({ ...filters, page: currentPage });
+      setTodos(data.items);
+      setPagination({
+        page: data.page,
+        size: data.size,
+        totalPages: data.totalPages,
+        totalElements: data.totalElements,
+        hasNext: data.hasNext,
+        hasPrevious: data.hasPrevious
+      });
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleFiltersChange(nextFilters) {
+    setPage(0);
+    setFilters(nextFilters);
+  }
+
+  function handlePageChange(nextPage) {
+    setPage(nextPage);
+  }
+
+  async function handleSave(formData) {
+    setError('');
+
+    try {
+      if (editingTodo) {
+        await updateTodo(editingTodo.id, formData);
+        setEditingTodo(null);
+      } else {
+        await createTodo(formData);
+      }
+
+      await loadTodos(page);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
+  async function handleDelete(id) {
+    setError('');
+
+    try {
+      await deleteTodo(id);
+      await loadTodos(page);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
+  async function handleToggle(id) {
+    setError('');
+
+    try {
+      await toggleTodo(id);
+      await loadTodos(page);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
+  function getErrorMessage(err) {
+    return err.response?.data?.message || 'Unable to complete the request.';
+  }
+
+  return (
+    <main className="page">
+      <section className="todo-shell">
+        <header className="header">
+          <div>
+            <h1>Todo List</h1>
+            <p>Keep track of work, one clear task at a time.</p>
+          </div>
+        </header>
+
+        <TodoForm
+          editingTodo={editingTodo}
+          onCancel={() => setEditingTodo(null)}
+          onSave={handleSave}
+        />
+
+        <TodoFilters filters={filters} onChange={handleFiltersChange} />
+
+        {error && <div className="alert">{error}</div>}
+
+        <TodoList
+          loading={loading}
+          todos={todos}
+          onDelete={handleDelete}
+          onEdit={setEditingTodo}
+          onToggle={handleToggle}
+        />
+
+        <TodoPagination
+          currentPage={pagination.page}
+          hasNext={pagination.hasNext}
+          hasPrevious={pagination.hasPrevious}
+          onPageChange={handlePageChange}
+          totalPages={pagination.totalPages}
+        />
+      </section>
+    </main>
+  );
+}
+
+export default App;

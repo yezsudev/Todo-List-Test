@@ -1,0 +1,250 @@
+:root {
+  color: #17202a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button.secondary {
+  background: #e5e7eb;
+  color: #17202a;
+}
+
+button.secondary:hover {
+  background: #d1d5db;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+button.danger:hover {
+  background: #b91c1c;
+}
+
+input,
+select {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.75rem;
+  width: 100%;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgba(37, 99, 235, 0.16);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.todo-shell {
+  margin: 0 auto;
+  max-width: 920px;
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.header p {
+  color: #64748b;
+  margin: 0.25rem 0 0;
+}
+
+.todo-form,
+.filters,
+.todo-item,
+.alert,
+.empty-state {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.todo-form {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.form-grid,
+.filters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2fr 3fr;
+}
+
+.filters {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+label span {
+  color: #475569;
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.form-actions,
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  margin-top: 1rem;
+}
+
+.field-error {
+  color: #b91c1c;
+  margin: 0.75rem 0 0;
+}
+
+.alert {
+  color: #b91c1c;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.todo-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.pagination-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.pagination-page {
+  min-width: 2.5rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.pagination-page.active {
+  background: #17202a;
+  color: #ffffff;
+}
+
+.pagination-page.active:hover {
+  background: #17202a;
+}
+
+.pagination-status {
+  color: #475569;
+  font-weight: 700;
+}
+
+.todo-item {
+  align-items: center;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 130px 1fr auto;
+  padding: 1rem;
+}
+
+.todo-item.completed .todo-content h2 {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.todo-check {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-check input {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+.todo-check span {
+  margin: 0;
+}
+
+.todo-content h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.todo-content p {
+  color: #64748b;
+  margin: 0.25rem 0 0;
+}
+
+.empty-state {
+  color: #64748b;
+  padding: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .form-grid,
+  .filters,
+  .todo-item {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-actions {
+    width: 100%;
+  }
+
+  .todo-actions button {
+    flex: 1;
+  }
+}
