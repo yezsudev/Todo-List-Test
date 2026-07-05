@@ -1,137 +1,317 @@
 # Todo List Test
 
-A full-stack Todo List application built for an intern developer test.
+A full-stack Todo List application built for an internship coding assignment.
 
-The project includes:
-
-- Backend: Spring Boot REST API with JPA and MySQL
-- Frontend: React + Vite
+The project uses a simple layered Spring Boot backend and a React + Vite frontend. The code is intentionally kept straightforward: no unnecessary abstractions, no UI framework, and business logic stays out of controllers.
 
 ## Features
 
-- View the todo list
-- Add a new todo
-- Edit an existing todo
-- Delete a todo
-- Mark a todo as completed or incomplete
-- Search and filter todos by keyword or status
-- Paginate the todo list
+- Display todos
+- Create, update, and delete todos
+- Toggle completed/uncompleted
+- Search by keyword
+- Filter by status
+- Paginate todos
+- View todo details
+- Basic validation and error handling
 
 ## Tech Stack
 
+Backend:
+
 - Java 21
-- Spring Boot 3.3.5
-- MySQL 8
+- Spring Boot 3
+- Spring Data JPA
+- Maven
+- MySQL
+- Jakarta Validation
+- Lombok
+
+Frontend:
+
 - React 18
-- Vite 5
+- Vite
 - Axios
+- Tailwind CSS
 
-## Project Structure
+Deployment:
 
-- `backend/` - Spring Boot REST API
-- `frontend/` - React UI
-- `Dockerfile` - backend image build
-- `docker-compose.yml` - MySQL + backend runtime
+- Docker
+- Docker Compose
 
-## Requirement Coverage
+## Folder Structure
 
-This implementation covers the core items from the test brief:
-
-- Display todo items: yes
-- Add todos: yes
-- Edit todos: yes
-- Delete todos: yes
-- Toggle completion: yes
-- Search/filter by status: yes
-- Validation for invalid input: yes
-- README with run instructions: yes
-- Pagination: yes, included as an extra
-- Responsive UI: yes, basic responsive layout is implemented
-- Docker: yes, backend image and compose setup are included
-- Unit tests: yes for backend; frontend does not currently include a test script
-- Online deployment: not included
-
-## Prerequisites
-
-- JDK 21
-- Maven 3.9+ or compatible
-- Node.js 18+ and npm
-- MySQL 8, or Docker if you want to run the provided compose setup
-
-## Backend Configuration
-
-The backend reads the following environment variables:
-
-- `SPRING_DATASOURCE_URL` - default: `jdbc:mysql://localhost:3306/todo_db`
-- `SPRING_DATASOURCE_USERNAME` - default: `todo_user`
-- `SPRING_DATASOURCE_PASSWORD` - default: `todo_password`
-- `SERVER_PORT` - default: `8080`
-
-If you do not set these variables, create a MySQL database that matches the defaults above.
-
-## Run Locally Without Docker
-
-### 1. Start the backend
-
-```bash
-cd backend
-mvn spring-boot:run
+```text
+Todo-List-Test/
+  backend/
+    src/main/java/com/example/todolist/
+      config/
+      controller/
+      dto/
+      entity/
+      exception/
+      mapper/
+      repository/
+      service/
+      validation/
+    src/main/resources/
+    src/test/
+    pom.xml
+  frontend/
+    src/components/
+    src/services/
+    src/styles/
+    package.json
+  Dockerfile
+  docker-compose.yml
+  README.md
 ```
 
-Run backend tests:
+## Quick Start
 
-```bash
-cd backend
-mvn test
+Recommended development setup:
+
+1. Start MySQL and backend with Docker.
+2. Start the frontend locally with Vite.
+3. Open the app in the browser.
+
+```powershell
+docker compose up --build
 ```
 
-### 2. Start the frontend
+In a second terminal:
 
-```bash
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-By default, the frontend calls the backend at `http://localhost:8080/api`.
+Open:
 
-If your backend runs at a different address, set `VITE_API_BASE_URL` before starting the frontend.
+```text
+http://localhost:5173
+```
 
-PowerShell example:
+Backend API:
+
+```text
+http://localhost:8080/api/todos
+```
+
+## How To Use The App
+
+1. Click the add todo button to create a todo.
+2. Fill in title and optional description.
+3. Use the checkbox to mark a todo completed or active.
+4. Click a todo in the list to view its detail panel.
+5. Use edit/delete actions from the list or detail panel.
+6. Use the search box to filter by keyword.
+7. Use the status filter to show all, active, or completed todos.
+8. Use pagination controls at the bottom of the list.
+
+## Run Locally Without Docker
+
+### 1. Prepare MySQL
+
+Create a MySQL database and user:
+
+```sql
+CREATE DATABASE todo_db;
+CREATE USER 'todo_user'@'%' IDENTIFIED BY 'todo_password';
+GRANT ALL PRIVILEGES ON todo_db.* TO 'todo_user'@'%';
+FLUSH PRIVILEGES;
+```
+
+Default backend database config:
+
+```text
+URL: jdbc:mysql://localhost:3306/todo_db
+Username: todo_user
+Password: todo_password
+```
+
+### 2. Start Backend
 
 ```powershell
-$env:VITE_API_BASE_URL="http://localhost:8080/api"
+cd backend
+mvn spring-boot:run
+```
+
+Backend runs on:
+
+```text
+http://localhost:8080
+```
+
+### 3. Start Frontend
+
+```powershell
+cd frontend
+npm install
 npm run dev
 ```
 
-## Run With Docker
+Frontend runs on:
 
-The root `Dockerfile` builds the Spring Boot backend image. The provided `docker-compose.yml` starts MySQL and the backend together.
+```text
+http://localhost:5173
+```
 
-```bash
+By default, the frontend calls:
+
+```text
+http://localhost:8080/api
+```
+
+To change the API URL, create or edit `frontend/.env`:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080/api
+```
+
+Restart `npm run dev` after changing `.env`.
+
+## Run With Docker Compose
+
+The current Docker Compose setup starts:
+
+- MySQL
+- Spring Boot backend
+
+```powershell
 docker compose up --build
 ```
 
-After the stack is up:
+Then run the frontend separately:
 
-- Backend: `http://localhost:8080`
-- Backend API: `http://localhost:8080/api/todos`
-- MySQL: `localhost:3306`
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-Note: the frontend is not containerized in this setup and should still be started locally with Vite.
+Useful Docker commands:
+
+```powershell
+docker compose down
+docker compose up --build
+docker compose logs -f backend
+docker compose logs -f db
+```
+
+If you changed backend Docker or timezone config, rebuild containers:
+
+```powershell
+docker compose down
+docker compose up --build
+```
+
+## Timezone Note
+
+The app is configured for Vietnam time:
+
+```text
+Asia/Ho_Chi_Minh
+```
+
+This is set in:
+
+- JPA auditing provider
+- backend JVM timezone
+- Docker Compose backend environment
+- MySQL container timezone
+- frontend date formatting
+
+If older todos were created before the timezone fix, their saved timestamps may still look wrong. Create a new todo after rebuilding the backend container to verify the current behavior.
 
 ## API Endpoints
 
-All todo endpoints are exposed under `/api/todos`:
+Base URL:
 
-- `GET /api/todos` - list todos with optional `keyword`, `status`, `page`, and `size`
-- `POST /api/todos` - create a todo
-- `PUT /api/todos/{id}` - update a todo
-- `DELETE /api/todos/{id}` - delete a todo
-- `PATCH /api/todos/{id}/toggle` - toggle completion state
+```text
+http://localhost:8080/api/todos
+```
 
-## Notes
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/todos` | Get paginated todos |
+| GET | `/api/todos?status=true` | Get completed todos |
+| GET | `/api/todos?status=false` | Get active todos |
+| GET | `/api/todos?keyword=test` | Search todos |
+| GET | `/api/todos?page=0&size=5` | Paginate todos |
+| POST | `/api/todos` | Create a todo |
+| PUT | `/api/todos/{id}` | Update a todo |
+| DELETE | `/api/todos/{id}` | Delete a todo |
+| PATCH | `/api/todos/{id}/toggle` | Toggle completed state |
 
-- The backend uses MySQL in normal runtime and H2 only for tests.
-- The UI is split into small components for the form, filters, list, item, and pagination.
-- The frontend build command is `npm run build`.
+Create/update request body:
+
+```json
+{
+  "title": "Write README",
+  "description": "Update usage instructions"
+}
+```
+
+Example response:
+
+```json
+{
+  "id": 1,
+  "title": "Write README",
+  "description": "Update usage instructions",
+  "completed": false,
+  "createdAt": "2026-07-05T18:50:00+07:00",
+  "updatedAt": "2026-07-05T18:50:00+07:00"
+}
+```
+
+## Validation
+
+The backend validates:
+
+- title is required
+- title length is limited
+- description length is limited
+- title and description allow normal text and common punctuation
+- page must be `0` or greater
+- size must be between `1` and `50`
+
+Validation errors return `400 Bad Request`.
+
+Missing todos return `404 Not Found`.
+
+## Run Tests
+
+Backend tests:
+
+```powershell
+cd backend
+mvn test
+```
+
+Frontend production build:
+
+```powershell
+cd frontend
+npm run build
+```
+
+## Screenshots
+
+Add screenshots here when available:
+
+```text
+docs/screenshots/todo-list.png
+docs/screenshots/todo-detail.png
+```
+
+## Notes For Reviewers
+
+- Backend follows controller/service/repository layering.
+- DTOs are used instead of exposing entities.
+- Mapping is kept in `mapper/`.
+- Exceptions are handled in a global exception handler.
+- Controllers do not contain business logic.
+- Frontend is a single-page todo workflow; React Router is not used because it is not needed.
