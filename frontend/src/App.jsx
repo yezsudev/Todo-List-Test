@@ -200,8 +200,8 @@ function App() {
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-indigo-600">TodoList</p>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Quản lý công việc</h1>
-            <p className="max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-              Theo dõi danh sách công việc, xem chi tiết từng task, thêm mới và chỉnh sửa trong một giao diện.
+            <p className="max-w-2xl text-sm leading-6 text-slate-600 sm:text-base text-red">
+              Vì render free nên sau một khoảng thời gian be sẽ tắt hãy vào link này <a href="https://todo-list-test-0zmg.onrender.com/api/todos">https://todo-list-test-0zmg.onrender.com/api/todos</a> để khởi động be nhanh hơn. Hoặc chờ 30-60s để be khởi động.
             </p>
           </div>
 
