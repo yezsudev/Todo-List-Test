@@ -51,7 +51,7 @@ class TodoControllerTest {
                 OffsetDateTime.now()
         );
 
-            when(todoService.getTodos("test", false, 0, 5)).thenReturn(
+            when(todoService.getTodos("test", false, "newest", 0, 5)).thenReturn(
                 new TodoPageResponse(List.of(response), 0, 5, 1, 1, false, false)
             );
 
@@ -63,7 +63,7 @@ class TodoControllerTest {
                 .andExpect(jsonPath("$.page").value(0))
                 .andExpect(jsonPath("$.size").value(5));
 
-            verify(todoService).getTodos("test", false, 0, 5);
+            verify(todoService).getTodos("test", false, "newest", 0, 5);
     }
 
         @Test

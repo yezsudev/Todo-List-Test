@@ -9,6 +9,7 @@ import com.example.todolist.mapper.TodoMapper;
 import com.example.todolist.repository.TodoRepository;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -58,15 +59,27 @@ class TodoServiceTest {
         todo.setTitle("Test API");
         todo.setCompleted(true);
 
-        when(todoRepository.search("test", true, PageRequest.of(0, 5)))
-                .thenReturn(new PageImpl<>(List.of(todo), PageRequest.of(0, 5), 1));
+        PageRequest pageable = PageRequest.of(0, 5, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
+        when(todoRepository.search("test", true, pageable))
+                .thenReturn(new PageImpl<>(List.of(todo), pageable, 1));
 
-        TodoPageResponse response = todoService.getTodos("test", true, 0, 5);
+        TodoPageResponse response = todoService.getTodos("test", true, "newest", 0, 5);
 
         assertThat(response.items()).hasSize(1);
         assertThat(response.items().getFirst().title()).isEqualTo("Test API");
         assertThat(response.totalPages()).isEqualTo(1);
-        verify(todoRepository).search("test", true, PageRequest.of(0, 5));
+        verify(todoRepository).search("test", true, pageable);
+    }
+
+    @Test
+    void sortsByTitleWhenRequested() {
+        PageRequest pageable = PageRequest.of(0, 5, Sort.by(Sort.Order.asc("title").ignoreCase(), Sort.Order.asc("id")));
+        when(todoRepository.search(null, null, pageable))
+                .thenReturn(new PageImpl<>(List.of(), pageable, 0));
+
+        todoService.getTodos(null, null, "title", 0, 5);
+
+        verify(todoRepository).search(null, null, pageable);
     }
 
     @Test

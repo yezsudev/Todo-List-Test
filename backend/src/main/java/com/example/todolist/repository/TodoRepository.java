@@ -15,7 +15,6 @@ public interface TodoRepository extends JpaRepository<Todo, Long> {
               and (:keyword is null
                    or lower(t.title) like lower(concat('%', :keyword, '%'))
                    or lower(t.description) like lower(concat('%', :keyword, '%')))
-                order by t.createdAt desc
             """)
               Page<Todo> search(
                 @Param("keyword") String keyword,

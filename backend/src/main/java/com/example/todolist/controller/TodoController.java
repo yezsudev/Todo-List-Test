@@ -34,10 +34,11 @@ public class TodoController {
     public ResponseEntity<TodoPageResponse> getTodos(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Boolean status,
+            @RequestParam(defaultValue = "newest") String sort,
             @RequestParam(defaultValue = "0") @Min(value = 0, message = "page must be 0 or greater") int page,
             @RequestParam(defaultValue = "5") @Min(value = 1, message = "size must be 1 or greater") @Max(value = 50, message = "size must be 50 or fewer") int size
     ) {
-        return ResponseEntity.ok(todoService.getTodos(keyword, status, page, size));
+        return ResponseEntity.ok(todoService.getTodos(keyword, status, sort, page, size));
     }
 
     @PostMapping
