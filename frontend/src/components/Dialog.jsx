@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 
 function Dialog({
-  cancelLabel = 'Cancel',
-  confirmLabel = 'Confirm',
+  cancelLabel = 'Hủy',
+  confirmLabel = 'Xác nhận',
   danger = false,
   description,
   open,
@@ -34,24 +34,25 @@ function Dialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="presentation" onClick={onCancel}>
       <div
         aria-modal="true"
-        className="w-full max-w-md rounded-[28px] border border-white/70 bg-white/85 p-6 shadow-2xl backdrop-blur-2xl"
+        className="w-full max-w-md card p-6 shadow-2xl"
         role="dialog"
+        aria-label={title}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start gap-3">
-          <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${danger ? 'bg-rose-100 text-rose-600' : 'bg-indigo-100 text-indigo-600'}`}>
+          <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${danger ? 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300' : 'bg-brand-100 text-brand-700'}`}>
             <span className="material-symbols-outlined text-[22px]">{danger ? 'warning' : 'info'}</span>
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold tracking-tight text-slate-900">{title}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+            <h2 className="text-xl font-bold tracking-tight text-strong">{title}</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
           </div>
         </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <button
-            className="inline-flex items-center justify-center rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 focus:outline-none focus:ring-4 focus:ring-slate-200"
+            className="btn-neutral"
             onClick={onCancel}
             type="button"
           >
@@ -60,8 +61,8 @@ function Dialog({
           <button
             className={
               danger
-                ? 'inline-flex items-center justify-center rounded-xl bg-rose-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-rose-700 focus:outline-none focus:ring-4 focus:ring-rose-200'
-                : 'inline-flex items-center justify-center rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-200'
+                ? 'btn-danger'
+                : 'btn-primary'
             }
             onClick={onConfirm}
             type="button"

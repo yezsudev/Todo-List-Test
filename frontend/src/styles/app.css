@@ -1,9 +1,28 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--color-brand-50: #f0fdfa;
+	--color-brand-100: #ccfbf1;
+	--color-brand-200: #99f6e4;
+	--color-brand-300: #5eead4;
+	--color-brand-400: #2dd4bf;
+	--color-brand-500: #14b8a6;
+	--color-brand-600: #0d9488;
+	--color-brand-700: #0f766e;
+	--color-brand-800: #115e59;
+	--color-brand-900: #134e4a;
+}
+
 :root {
 	font-family: 'Inter', sans-serif;
-	color: #111c2d;
-	background: #f9f9ff;
+	color-scheme: light;
+}
+
+.dark {
+	color-scheme: dark;
 }
 
 * {
@@ -17,11 +36,61 @@ html {
 body {
 	margin: 0;
 	min-height: 100vh;
-	background: #f9f9ff;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 }
 
 .material-symbols-outlined {
 	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@layer components {
+	.app-bg {
+		@apply min-h-screen bg-gradient-to-br from-slate-50 via-brand-50/60 to-amber-50/60 text-slate-900 transition-colors dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100;
+	}
+	.card {
+		@apply rounded-3xl border border-slate-200/80 bg-white/80 shadow-[0_10px_40px_rgba(15,118,110,0.08)] backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/70 dark:shadow-none;
+	}
+	.subtle {
+		@apply rounded-2xl border border-slate-200/70 bg-slate-50/80 dark:border-slate-700/60 dark:bg-slate-800/60;
+	}
+	.text-muted {
+		@apply text-slate-500 dark:text-slate-400;
+	}
+	.text-strong {
+		@apply text-slate-900 dark:text-slate-50;
+	}
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+	}
+	.btn-primary {
+		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700 focus-visible:ring-brand-300/60;
+	}
+	.btn-neutral {
+		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-slate-300/60 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+	}
+	.btn-danger {
+		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-300/60;
+	}
+	.btn-danger-soft {
+		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-300/60 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20;
+	}
+	.icon-btn {
+		@apply inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-brand-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300/60 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-brand-300;
+	}
+	.field {
+		@apply w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-200/60 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:ring-brand-500/30;
+	}
+	.chip {
+		@apply rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700;
+	}
+	.chip-active {
+		@apply rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition;
+	}
+	.badge-done {
+		@apply rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300;
+	}
+	.badge-active {
+		@apply rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:bg-amber-500/15 dark:text-amber-300;
+	}
 }

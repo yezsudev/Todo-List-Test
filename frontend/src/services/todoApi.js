@@ -16,7 +16,8 @@ export async function fetchTodos(filters) {
   }
 
   params.page = filters.page ?? 0;
-  params.size = 5;
+  params.size = filters.size ?? 5;
+  params.sort = filters.sort ?? 'newest';
 
   const response = await api.get('/todos', { params });
   return response.data;
@@ -39,4 +40,13 @@ export async function deleteTodo(id) {
 export async function toggleTodo(id) {
   const response = await api.patch(`/todos/${id}/toggle`);
   return response.data;
+}
+
+export async function fetchStats() {
+  const count = async (status) => {
+    const response = await api.get('/todos', { params: { status, page: 0, size: 1 } });
+    return response.data.totalElements;
+  };
+  const [active, completed] = await Promise.all([count(false), count(true)]);
+  return { active, completed, total: active + completed };
 }

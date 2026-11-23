@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const emptyForm = {
   title: '',
@@ -25,6 +25,7 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
   const [form, setForm] = useState(emptyForm);
   const [validationError, setValidationError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const handleCancelRef = useRef(() => {});
 
   useEffect(() => {
     if (!open) {
@@ -44,6 +45,19 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
     setValidationError('');
   }, [mode, open, todo]);
 
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') {
+        handleCancelRef.current();
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
@@ -53,17 +67,17 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
     event.preventDefault();
 
     if (!form.title.trim()) {
-      setValidationError('Title is required.');
+      setValidationError('Vui lòng nhập tiêu đề.');
       return;
     }
 
     if (!isCleanText(form.title)) {
-      setValidationError('Title can only contain letters, numbers, spaces, and common punctuation, and cannot include blocked language.');
+      setValidationError('Tiêu đề chỉ được chứa chữ, số, khoảng trắng, dấu câu thông thường và không chứa từ cấm.');
       return;
     }
 
     if (form.description.trim() && !isCleanText(form.description)) {
-      setValidationError('Description can only contain letters, numbers, spaces, and common punctuation, and cannot include blocked language.');
+      setValidationError('Mô tả chỉ được chứa chữ, số, khoảng trắng, dấu câu thông thường và không chứa từ cấm.');
       return;
     }
 
@@ -92,30 +106,30 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
     onClose();
   }
 
+  handleCancelRef.current = handleCancel;
+
   if (!open) {
     return null;
   }
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
       <div className="flex min-h-full items-center justify-center">
-        <div className="relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/70 bg-white/80 shadow-2xl backdrop-blur-2xl">
-          <div className="absolute -left-20 -top-20 h-52 w-52 rounded-full bg-indigo-500/10 blur-3xl" />
-          <div className="absolute -bottom-20 -right-20 h-52 w-52 rounded-full bg-sky-400/10 blur-3xl" />
+        <div className="relative w-full max-w-3xl overflow-hidden card shadow-2xl">
 
           <div className="relative p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase text-indigo-600">
+                <p className="text-xs font-semibold uppercase text-brand-600 dark:text-brand-300">
                   {mode === 'edit' ? 'Chỉnh sửa công việc' : 'Thêm công việc'}
                 </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-strong sm:text-3xl">
                   {mode === 'edit' ? 'Cập nhật chi tiết công việc' : 'Tạo một công việc mới'}
                 </h2>
               </div>
 
               <button
-                className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-white/70 hover:text-indigo-600"
+                className="icon-btn"
                 onClick={handleCancel}
                 type="button"
                 aria-label="Đóng"
@@ -127,9 +141,10 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
             <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="flex flex-col gap-2">
-                  <span className="ml-1 text-sm font-semibold text-slate-700">Tiêu đề</span>
+                  <span className="ml-1 text-sm font-semibold text-slate-700 dark:text-slate-300">Tiêu đề</span>
                   <input
-                    className="rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    autoFocus
+                    className="field"
                     maxLength="120"
                     name="title"
                     onChange={handleChange}
@@ -139,9 +154,9 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
                 </label>
 
                 <label className="flex flex-col gap-2">
-                  <span className="ml-1 text-sm font-semibold text-slate-700">Mô tả</span>
+                  <span className="ml-1 text-sm font-semibold text-slate-700 dark:text-slate-300">Mô tả</span>
                   <textarea
-                    className="min-h-28 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                    className="field min-h-28"
                     maxLength="500"
                     name="description"
                     onChange={handleChange}
@@ -152,26 +167,26 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
                 </label>
               </div>
 
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-muted">
                 Trạng thái công việc sẽ được quản lý trực tiếp từ danh sách hoặc trang chi tiết.
               </p>
 
               {validationError && (
-                <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+                <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
                   {validationError}
                 </p>
               )}
 
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-200/80 pt-5 sm:flex-row sm:items-center sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-slate-200/80 dark:border-slate-700/60 pt-5 sm:flex-row sm:items-center sm:justify-end">
                 <button
-                  className="inline-flex items-center justify-center rounded-2xl bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 focus:outline-none focus:ring-4 focus:ring-slate-200"
+                  className="btn-neutral"
                   onClick={handleCancel}
                   type="button"
                 >
                   Hủy bỏ
                 </button>
                 <button
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="btn-primary !px-6"
                   disabled={submitting}
                   type="submit"
                 >
