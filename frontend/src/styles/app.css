@@ -4,16 +4,21 @@
 
 @theme {
 	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-	--color-brand-50: #f0fdfa;
-	--color-brand-100: #ccfbf1;
-	--color-brand-200: #99f6e4;
-	--color-brand-300: #5eead4;
-	--color-brand-400: #2dd4bf;
-	--color-brand-500: #14b8a6;
-	--color-brand-600: #0d9488;
-	--color-brand-700: #0f766e;
-	--color-brand-800: #115e59;
-	--color-brand-900: #134e4a;
+	--color-brand-50: #f1f5ed;
+	--color-brand-100: #e3ebdf;
+	--color-brand-200: #dce5d5;
+	--color-brand-300: #a9c2ae;
+	--color-brand-400: #7c9a72;
+	--color-brand-500: #4f8569;
+	--color-brand-600: #326b50;
+	--color-brand-700: #285a43;
+	--color-brand-800: #1f4434;
+	--color-brand-900: #25382f;
+	--color-ink: #25382f;
+	--color-sage: #748078;
+	--color-sage-light: #8a948c;
+	--color-line: #ebeee8;
+	--color-sidebar: #f6f7f4;
 }
 
 :root {
@@ -46,51 +51,57 @@ body {
 
 @layer components {
 	.app-bg {
-		@apply min-h-screen bg-gradient-to-br from-slate-50 via-brand-50/60 to-amber-50/60 text-slate-900 transition-colors dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100;
+		@apply min-h-screen bg-white text-ink transition-colors dark:bg-[#141b17] dark:text-slate-100;
 	}
 	.card {
-		@apply rounded-3xl border border-slate-200/80 bg-white/80 shadow-[0_10px_40px_rgba(15,118,110,0.08)] backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/70 dark:shadow-none;
+		@apply rounded-xl border border-line bg-white dark:border-white/10 dark:bg-[#1b241f];
 	}
 	.subtle {
-		@apply rounded-2xl border border-slate-200/70 bg-slate-50/80 dark:border-slate-700/60 dark:bg-slate-800/60;
+		@apply rounded-xl bg-brand-50 dark:bg-white/5;
 	}
 	.text-muted {
-		@apply text-slate-500 dark:text-slate-400;
+		@apply text-sage dark:text-slate-400;
 	}
 	.text-strong {
-		@apply text-slate-900 dark:text-slate-50;
+		@apply text-ink dark:text-slate-50;
 	}
 	.btn {
-		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
 	}
 	.btn-primary {
-		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700 focus-visible:ring-brand-300/60;
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-200;
 	}
 	.btn-neutral {
-		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-slate-300/60 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-sidebar text-ink hover:bg-brand-100 focus-visible:ring-brand-200 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
 	}
 	.btn-danger {
-		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-300/60;
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-[#b4533a] text-white hover:bg-[#9a4430] focus-visible:ring-[#f3d6cb];
 	}
 	.btn-danger-soft {
-		@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-300/60 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20;
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 bg-[#fbeee7] text-[#a45c3f] hover:bg-[#f6dfd3] focus-visible:ring-[#f3d6cb] dark:bg-[#a45c3f]/15 dark:text-[#e3a68c];
 	}
 	.icon-btn {
-		@apply inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-brand-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300/60 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-brand-300;
+		@apply inline-flex h-8 w-8 items-center justify-center rounded-md text-sage transition hover:bg-brand-50 hover:text-brand-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-brand-300;
 	}
 	.field {
-		@apply w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-200/60 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:ring-brand-500/30;
+		@apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-sage-light focus:border-brand-400 focus:ring-4 focus:ring-brand-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:focus:ring-brand-600/30;
 	}
 	.chip {
-		@apply rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700;
+		@apply rounded-md px-3 py-1.5 text-[13px] text-sage transition hover:bg-brand-50 dark:text-slate-400 dark:hover:bg-white/5;
 	}
 	.chip-active {
-		@apply rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition;
+		@apply rounded-md bg-brand-100 px-3 py-1.5 text-[13px] font-semibold text-brand-600 dark:bg-brand-600/25 dark:text-brand-300;
 	}
 	.badge-done {
-		@apply rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300;
+		@apply rounded-[5px] bg-brand-100 px-2 py-0.5 text-[10px] font-medium text-brand-600 dark:bg-brand-600/25 dark:text-brand-300;
 	}
 	.badge-active {
-		@apply rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:bg-amber-500/15 dark:text-amber-300;
+		@apply rounded-[5px] bg-[#f5f1e3] px-2 py-0.5 text-[10px] font-medium text-[#8e7739] dark:bg-[#8e7739]/20 dark:text-[#d9c07c];
+	}
+	.nav-item {
+		@apply flex w-full items-center gap-3 rounded-lg px-3 py-[11px] text-left text-sm font-medium text-ink transition hover:bg-brand-50 dark:text-slate-200 dark:hover:bg-white/5;
+	}
+	.nav-item-active {
+		@apply flex w-full items-center gap-3 rounded-lg bg-brand-100 px-3 py-[11px] text-left text-sm font-semibold text-brand-600 dark:bg-brand-600/25 dark:text-brand-300;
 	}
 }

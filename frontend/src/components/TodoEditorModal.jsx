@@ -113,7 +113,7 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
   }
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 overflow-y-auto bg-[#25382f]/40 px-4 py-6 ">
       <div className="flex min-h-full items-center justify-center">
         <div className="relative w-full max-w-3xl overflow-hidden card shadow-2xl">
 
@@ -123,7 +123,7 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
                 <p className="text-xs font-semibold uppercase text-brand-600 dark:text-brand-300">
                   {mode === 'edit' ? 'Chỉnh sửa công việc' : 'Thêm công việc'}
                 </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-strong sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-semibold text-strong sm:text-3xl">
                   {mode === 'edit' ? 'Cập nhật chi tiết công việc' : 'Tạo một công việc mới'}
                 </h2>
               </div>
@@ -141,7 +141,7 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
             <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="flex flex-col gap-2">
-                  <span className="ml-1 text-sm font-semibold text-slate-700 dark:text-slate-300">Tiêu đề</span>
+                  <span className="ml-1 text-sm font-semibold text-ink dark:text-slate-300">Tiêu đề</span>
                   <input
                     autoFocus
                     className="field"
@@ -154,7 +154,7 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
                 </label>
 
                 <label className="flex flex-col gap-2">
-                  <span className="ml-1 text-sm font-semibold text-slate-700 dark:text-slate-300">Mô tả</span>
+                  <span className="ml-1 text-sm font-semibold text-ink dark:text-slate-300">Mô tả</span>
                   <textarea
                     className="field min-h-28"
                     maxLength="500"
@@ -172,12 +172,12 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
               </p>
 
               {validationError && (
-                <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
+                <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
                   {validationError}
                 </p>
               )}
 
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-200/80 dark:border-slate-700/60 pt-5 sm:flex-row sm:items-center sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-line dark:border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-end">
                 <button
                   className="btn-neutral"
                   onClick={handleCancel}

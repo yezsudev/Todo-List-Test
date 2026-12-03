@@ -7,6 +7,9 @@ import TodoFilters from './components/TodoFilters.jsx';
 import TodoEditorModal from './components/TodoEditorModal.jsx';
 import TodoPagination from './components/TodoPagination.jsx';
 import TodoList from './components/TodoList.jsx';
+import ProgressCard from './components/ProgressCard.jsx';
+import QuickAdd from './components/QuickAdd.jsx';
+import Sidebar from './components/Sidebar.jsx';
 import {
   createTodo,
   deleteTodo,
@@ -36,6 +39,13 @@ function formatDate(value) {
 
   return dateTimeFormatter.format(new Date(value));
 }
+
+const headerDateFormatter = new Intl.DateTimeFormat('vi-VN', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'Asia/Ho_Chi_Minh'
+});
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -224,6 +234,20 @@ function App() {
     }
   }
 
+  async function handleQuickAdd(title) {
+    setError('');
+
+    try {
+      const createdTodo = await createTodo({ title, description: '' });
+      await loadTodos(page);
+      setSelectedTodo(createdTodo);
+      return true;
+    } catch (err) {
+      setError(getErrorMessage(err));
+      return false;
+    }
+  }
+
   async function handleDelete(id) {
     setError('');
 
@@ -251,89 +275,65 @@ function App() {
   }
 
   return (
-    <main className="app-bg">
-      <section className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <header className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-600 dark:text-brand-300">TodoList</p>
-            <h1 className="text-3xl font-bold tracking-tight text-strong sm:text-4xl">Quản lý công việc</h1>
-          </div>
+    <main className="app-bg lg:flex">
+      <Sidebar
+        dark={dark}
+        onStatusChange={(status) => handleFiltersChange({ ...filters, status })}
+        onToggleDark={() => setDark((value) => !value)}
+        stats={stats}
+        status={filters.status}
+      />
 
-          <div className="flex items-center gap-3">
-            <button
-              aria-label={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-              className="icon-btn h-11 w-11 bg-slate-100 dark:bg-slate-800"
-              onClick={() => setDark((value) => !value)}
-              type="button"
-            >
-              <span className="material-symbols-outlined">{dark ? 'light_mode' : 'dark_mode'}</span>
-            </button>
-            <button className="btn-primary" onClick={openAddEditor} type="button">
-              <span className="material-symbols-outlined text-[18px]">add</span>
-              Thêm tác vụ mới
-              <kbd className="hidden rounded border border-white/40 px-1.5 text-xs sm:inline">N</kbd>
+      <section className="flex min-w-0 flex-1 flex-col gap-5 px-5 pb-6 pt-6 sm:px-8 lg:px-11 lg:pt-9">
+        <header className="flex flex-col gap-[17px]">
+          <div className="flex items-center gap-4">
+            <p className="flex-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+              {headerDateFormatter.format(new Date())}
+            </p>
+            <p className="text-[11px] text-muted">Không gian cá nhân</p>
+          </div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="flex-1 space-y-1">
+              <h1 className="text-[28px] font-semibold leading-tight text-strong sm:text-[34px]">Công việc của tôi</h1>
+              <p className="text-sm text-muted">Một ngày mới. Tập trung hơn một chút.</p>
+            </div>
+            <button className="btn-primary self-start sm:self-auto" onClick={openAddEditor} type="button">
+              <span className="material-symbols-outlined text-[17px]">add</span>
+              Thêm công việc
             </button>
           </div>
         </header>
 
         {!bannerDismissed && (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200" role="status">
-            <span className="material-symbols-outlined text-[20px]">info</span>
-            <p className="flex-1 leading-6">
+          <div className="flex items-start gap-3 rounded-xl bg-[#f5f1e3] px-4 py-3 text-xs text-[#8e7739] dark:bg-[#8e7739]/15 dark:text-[#d9c07c]" role="status">
+            <span className="material-symbols-outlined text-[18px]">info</span>
+            <p className="flex-1 leading-5">
               Server miễn phí trên Render sẽ tắt sau một thời gian không dùng. Hãy mở{' '}
               <a className="font-semibold underline" href="https://todo-list-test-0zmg.onrender.com/api/todos" target="_blank" rel="noreferrer">liên kết này</a>{' '}
               để khởi động nhanh hơn, hoặc chờ 30–60 giây.
             </p>
-            <button aria-label="Đóng thông báo" className="icon-btn !h-7 !w-7" onClick={dismissBanner} type="button">
-              <span className="material-symbols-outlined text-[18px]">close</span>
+            <button aria-label="Đóng thông báo" className="icon-btn !h-6 !w-6" onClick={dismissBanner} type="button">
+              <span className="material-symbols-outlined text-[16px]">close</span>
             </button>
           </div>
         )}
 
-        <div className="grid grid-cols-3 gap-3 sm:gap-4" aria-label="Thống kê">
-          {[
-            { label: 'Tổng cộng', value: stats.total, icon: 'checklist', tone: 'text-brand-600 bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300' },
-            { label: 'Đang làm', value: stats.active, icon: 'pending_actions', tone: 'text-amber-600 bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300' },
-            { label: 'Hoàn thành', value: stats.completed, icon: 'task_alt', tone: 'text-emerald-600 bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300' }
-          ].map((item) => (
-            <div key={item.label} className="card flex items-center gap-3 p-4">
-              <span className={`hidden h-11 w-11 items-center justify-center rounded-2xl sm:flex ${item.tone}`}>
-                <span className="material-symbols-outlined">{item.icon}</span>
-              </span>
-              <div>
-                <p className="text-2xl font-bold text-strong">{item.value ?? '–'}</p>
-                <p className="text-xs font-medium text-muted sm:text-sm">{item.label}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ProgressCard completed={stats.completed} total={stats.total} />
 
         <TodoFilters filters={filters} onChange={handleFiltersChange} searchRef={searchRef} />
 
-        <div className="grid gap-6 lg:grid-cols-[1.25fr_0.9fr] lg:items-start">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
           <div className="flex flex-col gap-4">
-            <section className="card overflow-hidden">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-5 py-4 dark:border-slate-700/60 sm:px-6">
-                <div>
-                  <h2 className="text-lg font-semibold text-strong">Danh sách công việc</h2>
-                  <p className="text-sm text-muted">Chọn một công việc để xem chi tiết.</p>
-                </div>
-                <div className="rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
-                  {pagination.totalElements} công việc
-                </div>
-              </div>
-
-              <TodoList
-                loading={loading}
-                todos={todos}
-                onDelete={handleDeleteRequest}
-                onEdit={handleEditRequest}
-                onSelect={handleSelectTodo}
-                onToggle={handleToggle}
-                selectedTodoId={selectedTodo?.id ?? null}
-                formatDate={formatDate}
-              />
-            </section>
+            <TodoList
+              loading={loading}
+              todos={todos}
+              onDelete={handleDeleteRequest}
+              onEdit={handleEditRequest}
+              onSelect={handleSelectTodo}
+              onToggle={handleToggle}
+              quickAdd={<QuickAdd onAdd={handleQuickAdd} />}
+              selectedTodoId={selectedTodo?.id ?? null}
+            />
 
             <TodoPagination
               currentPage={pagination.page}
@@ -355,6 +355,11 @@ function App() {
             formatDate={formatDate}
           />
         </div>
+
+        <footer className="mt-auto flex items-end gap-4 pt-4 text-[11px]">
+          <p className="flex-1 text-sage-light">Từng việc một. Bạn đang làm rất tốt.</p>
+          <p className="text-muted">Còn {stats.active ?? '–'} công việc</p>
+        </footer>
       </section>
 
       <AnimatePresence>

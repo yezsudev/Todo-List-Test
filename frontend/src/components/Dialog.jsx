@@ -31,7 +31,7 @@ function Dialog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="presentation" onClick={onCancel}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#25382f]/40 p-4 " role="presentation" onClick={onCancel}>
       <div
         aria-modal="true"
         className="w-full max-w-md card p-6 shadow-2xl"
@@ -41,11 +41,11 @@ function Dialog({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start gap-3">
-          <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${danger ? 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300' : 'bg-brand-100 text-brand-700'}`}>
+          <div className={`flex h-11 w-11 items-center justify-center rounded-lg ${danger ? 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300' : 'bg-brand-100 text-brand-700'}`}>
             <span className="material-symbols-outlined text-[22px]">{danger ? 'warning' : 'info'}</span>
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold tracking-tight text-strong">{title}</h2>
+            <h2 className="text-xl font-semibold text-strong">{title}</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
           </div>
         </div>
