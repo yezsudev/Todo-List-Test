@@ -1,9 +1,12 @@
 import React from 'react';
+import { PRIORITY_OPTIONS } from './TodoBadges.jsx';
 
 export const SORT_OPTIONS = [
   { value: 'newest', label: 'Mới nhất' },
   { value: 'oldest', label: 'Cũ nhất' },
-  { value: 'title', label: 'Tên A → Z' }
+  { value: 'title', label: 'Tên A → Z' },
+  { value: 'priority', label: 'Ưu tiên cao trước' },
+  { value: 'duedate', label: 'Hạn gần nhất' }
 ];
 
 export const PAGE_SIZES = [5, 10, 20];
@@ -42,6 +45,26 @@ function TodoFilters({ filters, onChange, searchRef }) {
           /
         </kbd>
       </div>
+
+      <label className="mb-2 flex items-center gap-1.5 text-xs text-muted">
+        <span className="material-symbols-outlined text-[16px]">flag</span>
+        <select aria-label="Lọc theo ưu tiên" className={selectClass} value={filters.priority} onChange={(event) => updateFilter('priority', event.target.value)}>
+          <option value="all">Mọi ưu tiên</option>
+          {PRIORITY_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>Ưu tiên {option.label.toLowerCase()}</option>
+          ))}
+        </select>
+      </label>
+
+      <label className="mb-2 flex cursor-pointer items-center gap-1.5 text-xs text-muted hover:text-brand-600">
+        <input
+          checked={filters.overdue}
+          className="accent-rose-600"
+          onChange={(event) => updateFilter('overdue', event.target.checked)}
+          type="checkbox"
+        />
+        Quá hạn
+      </label>
 
       <label className="mb-2 flex items-center gap-1.5 text-xs text-muted">
         <span className="material-symbols-outlined text-[16px]">swap_vert</span>

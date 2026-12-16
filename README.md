@@ -38,6 +38,9 @@ MySQL (Railway)
 - Toggle completed status
 - Search by keyword
 - Filter by completion status
+- Priority (low / medium / high): filter and sort, high first
+- Due date (date only): overdue badge, "overdue" filter, sort by nearest due date
+- Bulk actions on the current filter: complete all, delete completed
 - Pagination
 - Responsive UI
 - Backend validation
@@ -226,6 +229,11 @@ Base URL
 | GET | `/api/todos?status=false` | Get active todos |
 | GET | `/api/todos?keyword=test` | Search todos |
 | GET | `/api/todos?page=0&size=5` | Pagination |
+| GET | `/api/todos?priority=HIGH` | Filter by priority (`LOW`, `MEDIUM`, `HIGH`) |
+| GET | `/api/todos?overdue=true` | Incomplete todos whose due date is before today (Asia/Ho_Chi_Minh) |
+| GET | `/api/todos?sort=priority` | Sort: `newest` (default), `oldest`, `title`, `priority`, `duedate` |
+| PATCH | `/api/todos/complete-all` | Complete every incomplete todo matching the filter params (`keyword`, `status`, `priority`, `overdue`); returns `{"affected": n}` |
+| DELETE | `/api/todos/completed` | Delete every completed todo matching the filter params; returns `{"affected": n}` |
 | POST | `/api/todos` | Create todo |
 | PUT | `/api/todos/{id}` | Update todo |
 | DELETE | `/api/todos/{id}` | Delete todo |
@@ -236,7 +244,9 @@ Base URL
 ```json
 {
   "title": "Write README",
-  "description": "Update local run instructions"
+  "description": "Update local run instructions",
+  "priority": "HIGH",
+  "dueDate": "2026-07-10"
 }
 ```
 
@@ -248,6 +258,9 @@ Base URL
   "title": "Write README",
   "description": "Update local run instructions",
   "completed": false,
+  "priority": "HIGH",
+  "dueDate": "2026-07-10",
+  "overdue": false,
   "createdAt": "2026-07-06T10:00:00+07:00",
   "updatedAt": "2026-07-06T10:00:00+07:00"
 }

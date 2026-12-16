@@ -4,16 +4,31 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api'
 });
 
-export async function fetchTodos(filters) {
+/** Query params shared by the list and the bulk actions, so bulk actions follow the current filters. */
+function filterParams(filters) {
   const params = {};
 
-  if (filters.keyword.trim()) {
+  if (filters.keyword?.trim()) {
     params.keyword = filters.keyword.trim();
   }
 
-  if (filters.status !== 'all') {
+  if (filters.status && filters.status !== 'all') {
     params.status = filters.status === 'completed';
   }
+
+  if (filters.priority && filters.priority !== 'all') {
+    params.priority = filters.priority;
+  }
+
+  if (filters.overdue) {
+    params.overdue = true;
+  }
+
+  return params;
+}
+
+export async function fetchTodos(filters) {
+  const params = filterParams(filters);
 
   params.page = filters.page ?? 0;
   params.size = filters.size ?? 5;
@@ -40,6 +55,16 @@ export async function deleteTodo(id) {
 export async function toggleTodo(id) {
   const response = await api.patch(`/todos/${id}/toggle`);
   return response.data;
+}
+
+export async function completeAllTodos(filters) {
+  const response = await api.patch('/todos/complete-all', null, { params: filterParams(filters) });
+  return response.data.affected;
+}
+
+export async function deleteCompletedTodos(filters) {
+  const response = await api.delete('/todos/completed', { params: filterParams(filters) });
+  return response.data.affected;
 }
 
 export async function fetchStats() {

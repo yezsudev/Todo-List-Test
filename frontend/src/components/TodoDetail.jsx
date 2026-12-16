@@ -1,3 +1,4 @@
+import { DueDateBadge, PriorityBadge } from './TodoBadges.jsx';
 import React from 'react';
 
 function TodoDetail({ todo, onAdd, onDelete, onEdit, onToggle, formatDate }) {
@@ -53,6 +54,16 @@ function TodoDetail({ todo, onAdd, onDelete, onEdit, onToggle, formatDate }) {
         <div className="subtle p-4">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[10px] text-sage-light">Trạng thái</p>
           <p className="mt-2 text-sm font-semibold text-strong">{statusLabel}</p>
+        </div>
+        <div className="subtle p-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[10px] text-sage-light">Ưu tiên</p>
+          <p className="mt-2"><PriorityBadge priority={todo.priority} /></p>
+        </div>
+        <div className="subtle p-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[10px] text-sage-light">Hạn chót</p>
+          <p className="mt-2 text-sm font-semibold text-strong">
+            {todo.dueDate ? <DueDateBadge todo={todo} /> : 'Không có'}
+          </p>
         </div>
         <div className="subtle p-4">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[10px] text-sage-light">Tạo lúc</p>
