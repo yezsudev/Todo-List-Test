@@ -2,9 +2,11 @@ package com.example.todolist.mapper;
 
 import com.example.todolist.dto.TodoRequest;
 import com.example.todolist.dto.TodoResponse;
+import com.example.todolist.entity.Priority;
 import com.example.todolist.entity.Todo;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.OffsetDateTime;
@@ -12,7 +14,7 @@ import java.time.OffsetDateTime;
 @Component
 public class TodoMapper {
 
-    private static final ZoneId APP_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+    public static final ZoneId APP_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
     public Todo toEntity(TodoRequest request) {
         Todo todo = new Todo();
@@ -23,6 +25,8 @@ public class TodoMapper {
     public void updateEntity(Todo todo, TodoRequest request) {
         todo.setTitle(request.title().trim());
         todo.setDescription(normalizeDescription(request.description()));
+        todo.setPriority(request.priority() == null ? Priority.MEDIUM : request.priority());
+        todo.setDueDate(request.dueDate());
     }
 
     public TodoResponse toResponse(Todo todo) {
@@ -31,9 +35,20 @@ public class TodoMapper {
                 todo.getTitle(),
                 todo.getDescription(),
                 todo.isCompleted(),
+                todo.getPriority() == null ? Priority.MEDIUM : todo.getPriority(),
+                todo.getDueDate(),
+                isOverdue(todo),
                 toOffsetDateTime(todo.getCreatedAt()),
                 toOffsetDateTime(todo.getUpdatedAt())
         );
+    }
+
+    public static LocalDate today() {
+        return LocalDate.now(APP_ZONE);
+    }
+
+    private boolean isOverdue(Todo todo) {
+        return !todo.isCompleted() && todo.getDueDate() != null && todo.getDueDate().isBefore(today());
     }
 
     private OffsetDateTime toOffsetDateTime(LocalDateTime dateTime) {

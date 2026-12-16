@@ -1,8 +1,10 @@
 package com.example.todolist.controller;
 
+import com.example.todolist.dto.BulkActionResponse;
 import com.example.todolist.dto.TodoRequest;
 import com.example.todolist.dto.TodoPageResponse;
 import com.example.todolist.dto.TodoResponse;
+import com.example.todolist.entity.Priority;
 import com.example.todolist.service.TodoService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -34,16 +36,38 @@ public class TodoController {
     public ResponseEntity<TodoPageResponse> getTodos(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Boolean status,
+            @RequestParam(required = false) Priority priority,
+            @RequestParam(defaultValue = "false") boolean overdue,
             @RequestParam(defaultValue = "newest") String sort,
             @RequestParam(defaultValue = "0") @Min(value = 0, message = "page must be 0 or greater") int page,
             @RequestParam(defaultValue = "5") @Min(value = 1, message = "size must be 1 or greater") @Max(value = 50, message = "size must be 50 or fewer") int size
     ) {
-        return ResponseEntity.ok(todoService.getTodos(keyword, status, sort, page, size));
+        return ResponseEntity.ok(todoService.getTodos(keyword, status, priority, overdue, sort, page, size));
     }
 
     @PostMapping
     public ResponseEntity<TodoResponse> createTodo(@Valid @RequestBody TodoRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(todoService.createTodo(request));
+    }
+
+    @PatchMapping("/complete-all")
+    public ResponseEntity<BulkActionResponse> completeAll(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Boolean status,
+            @RequestParam(required = false) Priority priority,
+            @RequestParam(defaultValue = "false") boolean overdue
+    ) {
+        return ResponseEntity.ok(todoService.completeAll(keyword, status, priority, overdue));
+    }
+
+    @DeleteMapping("/completed")
+    public ResponseEntity<BulkActionResponse> deleteCompleted(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Boolean status,
+            @RequestParam(required = false) Priority priority,
+            @RequestParam(defaultValue = "false") boolean overdue
+    ) {
+        return ResponseEntity.ok(todoService.deleteCompleted(keyword, status, priority, overdue));
     }
 
     @PutMapping("/{id}")
