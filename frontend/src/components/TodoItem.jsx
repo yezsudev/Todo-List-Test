@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { DueDateBadge, PriorityBadge } from './TodoBadges.jsx';
 
 const timeFormatter = new Intl.DateTimeFormat('vi-VN', {
   hour: '2-digit',
@@ -42,6 +43,10 @@ function TodoItem({ onDelete, onEdit, onSelect, onToggle, selected, todo }) {
           {todo.title}
         </p>
         {todo.description && <p className="truncate text-[11px] text-muted">{todo.description}</p>}
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <PriorityBadge priority={todo.priority} />
+          <DueDateBadge todo={todo} />
+        </div>
       </div>
 
       <div className="flex shrink-0 gap-0.5 sm:opacity-0 sm:transition sm:group-hover:opacity-100 sm:focus-within:opacity-100">

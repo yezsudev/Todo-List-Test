@@ -11,7 +11,9 @@ import ProgressCard from './components/ProgressCard.jsx';
 import QuickAdd from './components/QuickAdd.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import {
+  completeAllTodos,
   createTodo,
+  deleteCompletedTodos,
   deleteTodo,
   fetchStats,
   fetchTodos,
@@ -22,6 +24,8 @@ import {
 const initialFilters = {
   keyword: '',
   status: 'all',
+  priority: 'all',
+  overdue: false,
   sort: 'newest',
   size: 5
 };
@@ -84,7 +88,7 @@ function App() {
 
   useEffect(() => {
     loadTodos(page);
-  }, [debouncedKeyword, filters.status, filters.sort, filters.size, page]);
+  }, [debouncedKeyword, filters.status, filters.priority, filters.overdue, filters.sort, filters.size, page]);
 
   useEffect(() => {
     if (!error) {
@@ -209,6 +213,25 @@ function App() {
     closeDialog();
   }
 
+  async function confirmBulk() {
+    const type = dialog.type;
+    closeDialog();
+    setError('');
+
+    try {
+      const activeFilters = { ...filters, keyword: debouncedKeyword };
+      if (type === 'completeAll') {
+        await completeAllTodos(activeFilters);
+      } else {
+        await deleteCompletedTodos(activeFilters);
+      }
+      setPage(0);
+      await loadTodos(0);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
   function confirmDiscardChanges() {
     closeEditor();
     closeDialog();
@@ -322,6 +345,18 @@ function App() {
 
         <TodoFilters filters={filters} onChange={handleFiltersChange} searchRef={searchRef} />
 
+        <div className="-mt-2 flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-muted">Áp dụng cho các công việc theo bộ lọc hiện tại:</span>
+          <button className="btn-neutral !px-3 !py-1.5 !text-xs" onClick={() => setDialog({ type: 'completeAll', todo: null })} type="button">
+            <span className="material-symbols-outlined text-[16px]">done_all</span>
+            Hoàn thành tất cả
+          </button>
+          <button className="btn-neutral !px-3 !py-1.5 !text-xs hover:!text-[#a45c3f]" onClick={() => setDialog({ type: 'deleteCompleted', todo: null })} type="button">
+            <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
+            Xóa việc đã xong
+          </button>
+        </div>
+
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
           <div className="flex flex-col gap-4">
             <TodoList
@@ -398,6 +433,25 @@ function App() {
         title={dialog.todo ? `Xóa: ${dialog.todo.title}` : 'Xóa công việc'}
         onCancel={closeDialog}
         onConfirm={confirmDelete}
+      />
+
+      <Dialog
+        confirmLabel="Hoàn thành tất cả"
+        description="Mọi công việc chưa xong khớp với bộ lọc hiện tại (tìm kiếm, trạng thái, ưu tiên, quá hạn) sẽ được đánh dấu hoàn thành, kể cả ở các trang khác."
+        open={dialog.type === 'completeAll'}
+        title="Hoàn thành tất cả công việc đang lọc?"
+        onCancel={closeDialog}
+        onConfirm={confirmBulk}
+      />
+
+      <Dialog
+        confirmLabel="Xóa việc đã xong"
+        danger
+        description="Mọi công việc đã hoàn thành khớp với bộ lọc hiện tại (tìm kiếm, trạng thái, ưu tiên, quá hạn) sẽ bị xóa vĩnh viễn, kể cả ở các trang khác."
+        open={dialog.type === 'deleteCompleted'}
+        title="Xóa các công việc đã hoàn thành?"
+        onCancel={closeDialog}
+        onConfirm={confirmBulk}
       />
 
       <Dialog

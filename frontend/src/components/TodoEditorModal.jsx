@@ -1,9 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PRIORITY_OPTIONS } from './TodoBadges.jsx';
 
 const emptyForm = {
   title: '',
-  description: ''
+  description: '',
+  priority: 'MEDIUM',
+  dueDate: ''
 };
+
+function formFromTodo(todo) {
+  return {
+    title: todo.title,
+    description: todo.description || '',
+    priority: todo.priority || 'MEDIUM',
+    dueDate: todo.dueDate || ''
+  };
+}
 
 const invalidTextPattern = /^[\p{L}\p{N}\s.,!?;:'"()\-_/&#+]+$/u;
 const bannedWords = ['fuck', 'shit', 'damn'];
@@ -33,10 +45,7 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
     }
 
     if (mode === 'edit' && todo) {
-      setForm({
-        title: todo.title,
-        description: todo.description || ''
-      });
+      setForm(formFromTodo(todo));
       setValidationError('');
       return;
     }
@@ -86,7 +95,9 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
     try {
       await onSave({
         title: form.title.trim(),
-        description: form.description.trim()
+        description: form.description.trim(),
+        priority: form.priority,
+        dueDate: form.dueDate || null
       });
     } finally {
       setSubmitting(false);
@@ -94,9 +105,8 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
   }
 
   function handleCancel() {
-    const initialTitle = mode === 'edit' && todo ? todo.title : '';
-    const initialDescription = mode === 'edit' && todo ? todo.description || '' : '';
-    const hasUnsavedChanges = form.title !== initialTitle || form.description !== initialDescription;
+    const initial = mode === 'edit' && todo ? formFromTodo(todo) : emptyForm;
+    const hasUnsavedChanges = Object.keys(emptyForm).some((key) => form[key] !== initial[key]);
 
     if (hasUnsavedChanges) {
       onRequestDiscard();
@@ -164,6 +174,22 @@ function TodoEditorModal({ mode, open, todo, onClose, onRequestDiscard, onSave }
                     value={form.description}
                     rows="4"
                   />
+                </label>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <label className="flex flex-col gap-2">
+                  <span className="ml-1 text-sm font-semibold text-ink dark:text-slate-300">Mức ưu tiên</span>
+                  <select className="field" name="priority" onChange={handleChange} value={form.priority}>
+                    {PRIORITY_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>{option.label}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-2">
+                  <span className="ml-1 text-sm font-semibold text-ink dark:text-slate-300">Hạn chót</span>
+                  <input className="field" name="dueDate" onChange={handleChange} type="date" value={form.dueDate} />
                 </label>
               </div>
 
